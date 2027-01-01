@@ -1,0 +1,100 @@
+{
+  "table": [
+    {
+      "cutoff": 0.05,
+      "n": 9083,
+      "n_treated": 4699,
+      "n_control": 4384,
+      "reported_rate": 0.187487,
+      "control_rate": 0.179745,
+      "lift": 0.007742,
+      "ci_low": -0.00821,
+      "ci_high": 0.023652,
+      "p_value": 0.341097,
+      "share_incremental": 0.041295,
+      "boot_low": -0.008101,
+      "boot_high": 0.02398,
+      "ipw_lift": 0.008232
+    },
+    {
+      "cutoff": 0.1,
+      "n": 18167,
+      "n_treated": 9439,
+      "n_control": 8728,
+      "reported_rate": 0.152664,
+      "control_rate": 0.141613,
+      "lift": 0.011051,
+      "ci_low": 0.000734,
+      "ci_high": 0.021344,
+      "p_value": 0.035774,
+      "share_incremental": 0.072389,
+      "boot_low": 0.000808,
+      "boot_high": 0.021393,
+      "ipw_lift": 0.011473
+    },
+    {
+      "cutoff": 0.2,
+      "n": 36334,
+      "n_treated": 19000,
+      "n_control": 17334,
+      "reported_rate": 0.114579,
+      "control_rate": 0.104881,
+      "lift": 0.009698,
+      "ci_low": 0.003262,
+      "ci_high": 0.01612,
+      "p_value": 0.003162,
+      "share_incremental": 0.084644,
+      "boot_low": 0.003086,
+      "boot_high": 0.01613,
+      "ipw_lift": 0.009839
+    },
+    {
+      "cutoff": 0.3,
+      "n": 54501,
+      "n_treated": 28460,
+      "n_control": 26041,
+      "reported_rate": 0.090724,
+      "control_rate": 0.082562,
+      "lift": 0.008162,
+      "ci_low": 0.003433,
+      "ci_high": 0.012881,
+      "p_value": 0.000725,
+      "share_incremental": 0.089962,
+      "boot_low": 0.003378,
+      "boot_high": 0.013153,
+      "ipw_lift": 0.008132
+    },
+    {
+      "cutoff": 0.5,
+      "n": 90834,
+      "n_treated": 47401,
+      "n_control": 43433,
+      "reported_rate": 0.064703,
+      "control_rate": 0.058734,
+      "lift": 0.005969,
+      "ci_low": 0.002836,
+      "ci_high": 0.009097,
+      "p_value": 0.000191,
+      "share_incremental": 0.092254,
+      "boot_low": 0.002892,
+      "boot_high": 0.009202,
+      "ipw_lift": 0.005941
+    }
+  ],
+  "power": {
+    "assumed_control_rate": 0.10488058151609553,
+    "assumed_treated_rate": 0.11457894736842106,
+    "power_at_observed_sizes": 0.840680070423041,
+    "min_detectable_lift_at_observed_sizes_pp": 0.9178933168970865,
+    "control_n_for_target_power": 15558,
+    "design_10pct_holdout": {
+      "control_n": 3633,
+      "treated_n": 32701,
+      "power": 0.43760237683298964,
+      "min_detectable_lift_pp": 1.5105179306006105,
+      "control_n_for_target_power": 8775,
+      "targeted_list_size_for_target_power": 87750
+    },
+    "note": "Power uses the observed rates as the assumed truth; read it as 'if the effect were this size', not as a probability about the observed result."
+  }
+}

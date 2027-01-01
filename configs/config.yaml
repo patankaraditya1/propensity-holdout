@@ -1,0 +1,80 @@
+# Central settings. Scripts read this file; nothing is hard-coded elsewhere.
+seed: 42
+
+paths:
+  data_dir: data/lazada
+  raw_dir: data/lazada/raw
+  interim_dir: data/lazada/interim
+  reports_dir: reports
+  figures_dir: figures
+  models_dir: models
+
+# Lazada voucher dataset released with the DESCN paper (Zhong et al., KDD 2022).
+# Source: https://github.com/kailiang-zhong/DESCN/tree/main/data/Lazada_dataset
+dataset:
+  zip_url: "https://www.dropbox.com/s/07r7592h9mfijsb/lzd_data_public.zip?dl=1"
+  zip_name: lzd_data_public.zip
+  zip_md5: 545bb0eae05cca58f0d813a990ed9cba
+  inner_dir: lzd_data_public
+  files:
+    train: {name: full_trainset.csv, md5: efffc70375e700bcb91a9d41eddd7f66}
+    test:  {name: full_testset.csv,  md5: 9058fa57b984f0112a1ecf71dc52fb1e}
+  id_col: data_id
+  treatment_col: is_treat
+  outcome_col: label
+  n_features: 83            # f0 .. f82
+
+# Group sizes and positive counts published in the dataset README. Used as a
+# cross-check that we loaded the right files.
+expected:
+  train:
+    treated:   {n: 205480, positives: 11638}
+    untreated: {n: 721189, positives: 6810}
+  test:
+    treated:   {n: 94682,  positives: 3503}
+    untreated: {n: 86987,  positives: 2893}
+
+validation:
+  max_abs_smd_randomized: 0.10     # balance threshold for the randomized file
+  max_treatment_auc_randomized: 0.51   # warn (not fail) above this
+  max_effect_shift_pp: 0.05            # fail if imbalance adjustment moves the effect by more than this
+  treatment_auc_train_sample: 200000
+
+split:
+  valid_fraction: 0.20             # share of the training file held out for validation
+
+modeling:
+  fit_on: treated                  # propensity = P(outcome | features, voucher received)
+  drop_features: [f70]             # constant in both files
+  cv_folds: 3
+  search_iterations: 24
+  search_learning_rate: 0.1
+  search_n_estimators: 200
+  final_learning_rate: 0.05
+  max_estimators: 3000
+  early_stopping_rounds: 100
+  n_jobs: 8
+  permutation_rows: 15000
+  permutation_repeats: 3
+
+holdout:
+  cutoff: 0.20                     # fixed BEFORE scoring the randomized file
+  sensitivity_cutoffs: [0.05, 0.10, 0.20, 0.30, 0.50]
+  design_holdout_fraction: 0.10    # "keep a random 10% untreated" design from the plan
+
+stats:
+  alpha: 0.05
+  power_target: 0.80
+  n_bootstrap: 5000
+
+uplift:
+  eval_fraction: 0.5               # share of the randomized file held for evaluation
+  n_bootstrap: 2000
+  rct_model:                       # fixed, conservative settings for the model trained on half the randomized file
+    n_estimators: 250
+    learning_rate: 0.03
+    max_depth: 3
+    min_child_weight: 20
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_lambda: 20

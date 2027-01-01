@@ -1,0 +1,78 @@
+{
+  "cutoff": 0.2,
+  "eval_rows": 90835,
+  "fit_rows_variant_b": 90834,
+  "results": {
+    "Propensity (targeted data)": {
+      "qini_coefficient": 0.977056359304689,
+      "n": 18167,
+      "n_treated": 9448,
+      "n_control": 8719,
+      "voucher_rate": 0.11441574936494496,
+      "control_rate": 0.10391099896777153,
+      "lift": 0.010504750397173426,
+      "ci_low": 0.0014206925246843024,
+      "ci_high": 0.019564232449443955,
+      "p_value": 0.023428844570380945,
+      "incremental_per_1000_targeted": 10.504750397173426
+    },
+    "Uplift, trained on targeted data": {
+      "qini_coefficient": 0.15658081620713682,
+      "n": 18167,
+      "n_treated": 9409,
+      "n_control": 8758,
+      "voucher_rate": 0.07471569773621001,
+      "control_rate": 0.0687371546015072,
+      "lift": 0.005978543134702807,
+      "ci_low": -0.0015427868412499239,
+      "ci_high": 0.013478593534019121,
+      "p_value": 0.11891711077492712,
+      "incremental_per_1000_targeted": 5.978543134702807
+    },
+    "Uplift, trained on randomized data": {
+      "qini_coefficient": 0.8904934293776903,
+      "n": 18167,
+      "n_treated": 9357,
+      "n_control": 8810,
+      "voucher_rate": 0.07245912151330555,
+      "control_rate": 0.06265607264472191,
+      "lift": 0.009803048868583644,
+      "ci_low": 0.0024956173108383684,
+      "ci_high": 0.017098667875381963,
+      "p_value": 0.008581072788247495,
+      "incremental_per_1000_targeted": 9.803048868583645
+    },
+    "Random": {
+      "qini_coefficient": -0.48973423773672675,
+      "n": 18167,
+      "n_treated": 9444,
+      "n_control": 8723,
+      "voucher_rate": 0.03833121558661584,
+      "control_rate": 0.034162558752722685,
+      "lift": 0.004168656833893156,
+      "ci_low": -0.0012881584193067345,
+      "ci_high": 0.009605260041898822,
+      "p_value": 0.13355389889874283,
+      "incremental_per_1000_targeted": 4.168656833893156
+    }
+  },
+  "list_overlap": {
+    "Propensity (targeted data) vs Uplift, trained on targeted data": 0.5511091539604778,
+    "Propensity (targeted data) vs Uplift, trained on randomized data": 0.4867066659327352,
+    "Uplift, trained on targeted data vs Uplift, trained on randomized data": 0.4076622447294545
+  },
+  "paired_bootstrap_vs_propensity": {
+    "Uplift, trained on targeted data": {
+      "mean_diff_pp": -0.4532205249444586,
+      "ci_low_pp": -1.1699530752735676,
+      "ci_high_pp": 0.24152970010038205,
+      "share_bootstrap_positive": 0.104
+    },
+    "Uplift, trained on randomized data": {
+      "mean_diff_pp": -0.07868350123993735,
+      "ci_low_pp": -0.8309703258721155,
+      "ci_high_pp": 0.6760815654477944,
+      "share_bootstrap_positive": 0.424
+    }
+  }
+}

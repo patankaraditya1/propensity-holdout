@@ -1,0 +1,102 @@
+[
+  {
+    "name": "train: schema",
+    "status": "pass",
+    "detail": "86 columns in expected order"
+  },
+  {
+    "name": "train: nulls/inf",
+    "status": "pass",
+    "detail": "nulls=0, inf=0"
+  },
+  {
+    "name": "train: treatment/outcome binary",
+    "status": "pass",
+    "detail": "both are 0/1"
+  },
+  {
+    "name": "train: duplicate ids",
+    "status": "pass",
+    "detail": "0 duplicated data_id"
+  },
+  {
+    "name": "train: group counts match README",
+    "status": "pass",
+    "detail": "all four groups match"
+  },
+  {
+    "name": "train: constant features",
+    "status": "warn",
+    "detail": "constant: ['f70']"
+  },
+  {
+    "name": "train: outcome rate by arm",
+    "status": "pass",
+    "detail": "untreated 0.94%, treated 5.66%, difference +4.72 pp"
+  },
+  {
+    "name": "test: schema",
+    "status": "pass",
+    "detail": "86 columns in expected order"
+  },
+  {
+    "name": "test: nulls/inf",
+    "status": "pass",
+    "detail": "nulls=0, inf=0"
+  },
+  {
+    "name": "test: treatment/outcome binary",
+    "status": "pass",
+    "detail": "both are 0/1"
+  },
+  {
+    "name": "test: duplicate ids",
+    "status": "pass",
+    "detail": "0 duplicated data_id"
+  },
+  {
+    "name": "test: group counts match README",
+    "status": "pass",
+    "detail": "all four groups match"
+  },
+  {
+    "name": "test: constant features",
+    "status": "warn",
+    "detail": "constant: ['f70']"
+  },
+  {
+    "name": "test: outcome rate by arm",
+    "status": "pass",
+    "detail": "untreated 3.33%, treated 3.70%, difference +0.37 pp"
+  },
+  {
+    "name": "train/test id overlap",
+    "status": "pass",
+    "detail": "0 ids appear in both files"
+  },
+  {
+    "name": "test: covariate balance (SMD)",
+    "status": "pass",
+    "detail": "max |SMD| = 0.052 (f44); fail threshold 0.1"
+  },
+  {
+    "name": "test: residual imbalance vs chance",
+    "status": "warn",
+    "detail": "11/82 features beyond 3 standard errors (chance expects ~0.2); largest: f44, f43, f57"
+  },
+  {
+    "name": "test: treatment predictable from features?",
+    "status": "warn",
+    "detail": "CV AUC = 0.521 (0.5 means no); warn above 0.51"
+  },
+  {
+    "name": "test: effect robust to residual imbalance",
+    "status": "pass",
+    "detail": "raw difference 0.374 pp vs propensity-weighted 0.365 pp (shift 0.009 pp; limit 0.05)"
+  },
+  {
+    "name": "train: selection bias present (expected)",
+    "status": "pass",
+    "detail": "median |SMD| = 0.41, max = 0.91, 67/82 features above 0.1; treatment CV AUC = 0.905 on a 200,000-row sample"
+  }
+]

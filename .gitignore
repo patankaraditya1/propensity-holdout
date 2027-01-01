@@ -1,0 +1,25 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# data and large artifacts (downloaded by scripts, never committed)
+data/
+models/
+
+# internal planning notes: keep out of the public repo
+holdout-article-handoff.md
+
+# macOS clutter
+.DS_Store
+**/.DS_Store
+
+# third-party material: not ours to redistribute
+*.pdf
+*.egg-info/
+article/thumbnail.webp
+article/claims_check.md
+article/
+scripts/build_article.py

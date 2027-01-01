@@ -1,0 +1,126 @@
+{
+  "metrics": {
+    "baseline_logreg": {
+      "auc": 0.7409295376195055,
+      "pr_auc": 0.15406490200404171,
+      "log_loss": 0.19709492958350175,
+      "brier": 0.05081745022170332,
+      "base_rate": 0.056647848939069496
+    },
+    "xgboost": {
+      "auc": 0.7513107258102832,
+      "pr_auc": 0.18237742235963572,
+      "log_loss": 0.19382363557815552,
+      "brier": 0.05002804100513458,
+      "base_rate": 0.056647848939069496
+    }
+  },
+  "deciles": [
+    {
+      "bin": 1,
+      "n": 4110,
+      "observed": 0.189294,
+      "predicted": 0.195553,
+      "positives": 778,
+      "lift_vs_avg": 3.341599,
+      "cum_share_of_positives": 0.334192
+    },
+    {
+      "bin": 2,
+      "n": 4110,
+      "observed": 0.100973,
+      "predicted": 0.103854,
+      "positives": 415,
+      "lift_vs_avg": 1.782473,
+      "cum_share_of_positives": 0.512457
+    },
+    {
+      "bin": 3,
+      "n": 4109,
+      "observed": 0.078365,
+      "predicted": 0.069889,
+      "positives": 322,
+      "lift_vs_avg": 1.383363,
+      "cum_share_of_positives": 0.650773
+    },
+    {
+      "bin": 4,
+      "n": 4110,
+      "observed": 0.052311,
+      "predicted": 0.051412,
+      "positives": 215,
+      "lift_vs_avg": 0.92345,
+      "cum_share_of_positives": 0.743127
+    },
+    {
+      "bin": 5,
+      "n": 4109,
+      "observed": 0.04697,
+      "predicted": 0.039325,
+      "positives": 193,
+      "lift_vs_avg": 0.829159,
+      "cum_share_of_positives": 0.826031
+    },
+    {
+      "bin": 6,
+      "n": 4110,
+      "observed": 0.03163,
+      "predicted": 0.030942,
+      "positives": 130,
+      "lift_vs_avg": 0.558365,
+      "cum_share_of_positives": 0.881873
+    },
+    {
+      "bin": 7,
+      "n": 4110,
+      "observed": 0.025547,
+      "predicted": 0.024595,
+      "positives": 105,
+      "lift_vs_avg": 0.450987,
+      "cum_share_of_positives": 0.926976
+    },
+    {
+      "bin": 8,
+      "n": 4109,
+      "observed": 0.017766,
+      "predicted": 0.019717,
+      "positives": 73,
+      "lift_vs_avg": 0.31362,
+      "cum_share_of_positives": 0.958333
+    },
+    {
+      "bin": 9,
+      "n": 4110,
+      "observed": 0.016302,
+      "predicted": 0.015108,
+      "positives": 67,
+      "lift_vs_avg": 0.287773,
+      "cum_share_of_positives": 0.987113
+    },
+    {
+      "bin": 10,
+      "n": 4109,
+      "observed": 0.007301,
+      "predicted": 0.009882,
+      "positives": 30,
+      "lift_vs_avg": 0.128885,
+      "cum_share_of_positives": 1.0
+    }
+  ],
+  "top20pct_capture_of_positives": 0.5124570446735395,
+  "max_calibration_gap_pp": 0.8475605497237804,
+  "permutation_importance_top10": {
+    "f2": 0.034933,
+    "f30": 0.024221,
+    "f27": 0.009165,
+    "f82": 0.008198,
+    "f26": 0.006794,
+    "f29": 0.004796,
+    "f12": 0.003203,
+    "f79": 0.003062,
+    "f5": 0.002837,
+    "f1": 0.002788
+  },
+  "baseline_auc_for_permutation": 0.7527706458273413,
+  "caveat": "Validation fold was used for early stopping; it is slightly optimistic. Test-file performance is in holdout_results.json."
+}
